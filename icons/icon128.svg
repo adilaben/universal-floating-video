@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background -->
+  <rect width="128" height="128" rx="26" fill="url(#grad128)"/>
+  <defs>
+    <linearGradient id="grad128" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle inner glow -->
+  <rect width="128" height="128" rx="26"
+        fill="url(#glow128)" opacity="0.25"/>
+  <defs>
+    <radialGradient id="glow128" cx="30%" cy="30%">
+      <stop offset="0%"   stop-color="white" stop-opacity="1"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Main monitor/screen frame -->
+  <rect x="12" y="24" width="72" height="50" rx="7"
+        fill="none" stroke="white" stroke-width="5" opacity="0.95"/>
+  <!-- Screen interior subtle tint -->
+  <rect x="14.5" y="26.5" width="67" height="45" rx="5"
+        fill="white" opacity="0.06"/>
+  <!-- Play triangle inside screen -->
+  <polygon points="35,36 57,49 35,62" fill="white" opacity="0.45"/>
+  <!-- Floating mini-player (filled, overlapping) -->
+  <rect x="72" y="55" width="44" height="30" rx="6"
+        fill="white" opacity="0.95"/>
+  <!-- Mini-player play icon -->
+  <polygon points="81,63 90,70 81,77" fill="#6366f1" opacity="0.8"/>
+  <!-- Monitor stand -->
+  <rect x="43" y="74" width="14" height="8" rx="2" fill="white" opacity="0.4"/>
+  <rect x="36" y="82" width="28" height="4" rx="2" fill="white" opacity="0.4"/>
+</svg>

@@ -1,0 +1,355 @@
+/*
+ * popup.css — Universal Floating Video · Extension Popup
+ */
+
+/* ─── Variables ─────────────────────────────────────────────────────────── */
+:root {
+  --c-bg:       #0e0e1c;
+  --c-bg2:      #16162a;
+  --c-bg3:      #1e1e38;
+  --c-bg4:      #26264a;
+  --c-text:     #e2e8f0;
+  --c-muted:    #8892a4;
+  --c-accent:   #6366f1;
+  --c-accent2:  #818cf8;
+  --c-danger:   #ef4444;
+  --c-border:   rgba(255, 255, 255, 0.07);
+  --radius:     8px;
+  --font:       -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --trans:      0.15s ease;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+body {
+  width: 320px;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ─── Shell (relative wrapper for overlay) ──────────────────────────────── */
+.shell { position: relative; overflow: hidden; }
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px 11px;
+  background: var(--c-bg2);
+  border-bottom: 1px solid var(--c-border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--c-accent);
+  flex-shrink: 0;
+}
+
+.logo-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(130deg, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Body (scrollable) ──────────────────────────────────────────────────── */
+.body {
+  max-height: 430px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-bg4) transparent;
+}
+.body::-webkit-scrollbar { width: 4px; }
+.body::-webkit-scrollbar-thumb { background: var(--c-bg4); border-radius: 2px; }
+
+/* ─── Sections ───────────────────────────────────────────────────────────── */
+.section {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--c-border);
+}
+.section:last-child { border-bottom: none; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c-muted);
+  margin-bottom: 10px;
+}
+
+/* ─── Setting rows ───────────────────────────────────────────────────────── */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.row-info { flex: 1; min-width: 0; margin-right: 12px; }
+.row-title { display: block; font-size: 13px; font-weight: 500; color: var(--c-text); }
+.row-desc  { display: block; font-size: 11px; color: var(--c-muted); margin-top: 1px; }
+
+/* ─── Toggle switch ──────────────────────────────────────────────────────── */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.toggle.sm { width: 36px; height: 20px; }
+
+.toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+.track {
+  position: absolute;
+  inset: 0;
+  background: var(--c-bg4);
+  border-radius: 99px;
+  border: 1px solid var(--c-border);
+  transition: background var(--trans), border-color var(--trans);
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: var(--c-muted);
+  border-radius: 50%;
+  transition: transform var(--trans), background var(--trans);
+}
+
+.toggle.sm .track::before { width: 12px; height: 12px; }
+
+.toggle input:checked + .track {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+}
+.toggle input:checked + .track::before {
+  background: #fff;
+  transform: translateX(20px);
+}
+.toggle.sm input:checked + .track::before { transform: translateX(16px); }
+
+/* ─── Tabs ───────────────────────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  background: var(--c-bg3);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  flex: 1;
+  padding: 5px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-muted);
+  cursor: pointer;
+  transition: background var(--trans), color var(--trans);
+  font-family: var(--font);
+}
+.tab.active, .tab:hover {
+  background: var(--c-bg2);
+  color: var(--c-text);
+}
+
+.tab-panel.hidden { display: none; }
+
+/* ─── Site input ─────────────────────────────────────────────────────────── */
+.hint {
+  font-size: 11px;
+  color: var(--c-muted);
+  margin-bottom: 8px;
+}
+
+.add-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.site-input {
+  flex: 1;
+  padding: 6px 10px;
+  background: var(--c-bg3);
+  border: 1px solid var(--c-border);
+  border-radius: 7px;
+  color: var(--c-text);
+  font-size: 12px;
+  font-family: var(--font);
+  outline: none;
+  transition: border-color var(--trans);
+}
+.site-input::placeholder { color: var(--c-muted); }
+.site-input:focus { border-color: var(--c-accent); }
+
+.add-btn {
+  width: 30px;
+  height: 30px;
+  background: var(--c-accent);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--trans);
+  flex-shrink: 0;
+}
+.add-btn:hover { background: var(--c-accent2); }
+
+/* ─── Chip list ──────────────────────────────────────────────────────────── */
+.chip-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 90px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-bg4) transparent;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 4px 10px;
+  background: var(--c-bg3);
+  border-radius: 7px;
+}
+
+.chip-name {
+  font-size: 12px;
+  color: var(--c-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-remove {
+  background: none;
+  border: none;
+  color: var(--c-muted);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+  flex-shrink: 0;
+  transition: color var(--trans);
+}
+.chip-remove:hover { color: var(--c-danger); }
+
+/* ─── Quick action button ────────────────────────────────────────────────── */
+.action-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--c-bg3);
+  border: 1px solid var(--c-border);
+  border-radius: 9px;
+  color: var(--c-text);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--trans), border-color var(--trans);
+}
+.action-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--c-accent);
+  flex-shrink: 0;
+}
+.action-btn:hover {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: var(--c-accent);
+}
+.action-btn:active { opacity: 0.85; }
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 15px 11px;
+  border-top: 1px solid var(--c-border);
+  background: var(--c-bg2);
+}
+
+.shortcut { font-size: 11px; color: var(--c-muted); }
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  background: var(--c-bg4);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 4px;
+  font-size: 10px;
+  font-family: var(--font);
+  color: var(--c-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.footer-link {
+  font-size: 11px;
+  color: var(--c-muted);
+  text-decoration: none;
+  transition: color var(--trans);
+}
+.footer-link:hover { color: var(--c-accent2); }
+
+/* ─── Disabled overlay ───────────────────────────────────────────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  top: 48px; /* below header */
+  background: rgba(14, 14, 28, 0.82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 4px 4px;
+  z-index: 10;
+}
+.overlay.hidden { display: none; }
+
+.overlay-msg {
+  font-size: 13px;
+  color: var(--c-muted);
+}

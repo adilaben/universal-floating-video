@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universal Floating Video</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <div class="shell">
+
+    <!-- ── Header ─────────────────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none"
+             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="4" width="14" height="10" rx="2"
+                stroke="currentColor" stroke-width="2"/>
+          <rect x="12" y="11" width="10" height="7" rx="1.5"
+                fill="currentColor" opacity="0.85"/>
+        </svg>
+        <span class="logo-name">Float Video</span>
+      </div>
+      <label class="toggle" title="Enable or disable the extension">
+        <input type="checkbox" id="ctl-enabled" checked aria-label="Enable extension">
+        <span class="track"></span>
+      </label>
+    </header>
+
+    <!-- ── Scrollable body ────────────────────────────────────────────────── -->
+    <main class="body" id="main-body">
+
+      <!-- Playback settings -->
+      <section class="section">
+        <p class="section-label">Playback</p>
+
+        <div class="row">
+          <div class="row-info">
+            <span class="row-title">Auto Picture-in-Picture</span>
+            <span class="row-desc">Enter PiP when you switch away from a tab</span>
+          </div>
+          <label class="toggle sm">
+            <input type="checkbox" id="ctl-auto-pip" aria-label="Auto PiP">
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-info">
+            <span class="row-title">Custom Floating Player</span>
+            <span class="row-desc">Use built-in mini-player instead of native PiP</span>
+          </div>
+          <label class="toggle sm">
+            <input type="checkbox" id="ctl-custom-player" aria-label="Custom player">
+            <span class="track"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="row-info">
+            <span class="row-title">Dark Floating Player</span>
+            <span class="row-desc">Use the dark colour scheme for the mini-player</span>
+          </div>
+          <label class="toggle sm">
+            <input type="checkbox" id="ctl-dark-mode" aria-label="Dark mode">
+            <span class="track"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Site rules -->
+      <section class="section">
+        <p class="section-label">Site Rules</p>
+
+        <div class="tab-bar" role="tablist">
+          <button class="tab active" data-tab="whitelist" role="tab"
+                  aria-selected="true" aria-controls="panel-whitelist">Whitelist</button>
+          <button class="tab" data-tab="blacklist" role="tab"
+                  aria-selected="false" aria-controls="panel-blacklist">Blacklist</button>
+        </div>
+
+        <!-- Whitelist panel -->
+        <div id="panel-whitelist" class="tab-panel" role="tabpanel">
+          <p class="hint">Only activate on these domains (empty = all sites)</p>
+          <div class="add-row">
+            <input id="wl-input" class="site-input" type="text"
+                   placeholder="youtube.com" autocomplete="off" spellcheck="false">
+            <button id="wl-add" class="add-btn" aria-label="Add to whitelist">+</button>
+          </div>
+          <ul id="wl-list" class="chip-list" aria-label="Whitelist"></ul>
+        </div>
+
+        <!-- Blacklist panel -->
+        <div id="panel-blacklist" class="tab-panel hidden" role="tabpanel">
+          <p class="hint">Never activate on these domains</p>
+          <div class="add-row">
+            <input id="bl-input" class="site-input" type="text"
+                   placeholder="facebook.com" autocomplete="off" spellcheck="false">
+            <button id="bl-add" class="add-btn" aria-label="Add to blacklist">+</button>
+          </div>
+          <ul id="bl-list" class="chip-list" aria-label="Blacklist"></ul>
+        </div>
+      </section>
+
+      <!-- Quick action -->
+      <section class="section">
+        <p class="section-label">Quick Action</p>
+        <button class="action-btn" id="btn-float">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="14" height="10" rx="1.5"/>
+            <rect x="12" y="11" width="10" height="7" rx="1.5"/>
+          </svg>
+          Float Current Video
+        </button>
+      </section>
+
+    </main><!-- /body -->
+
+    <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+    <footer class="footer">
+      <span class="shortcut">Shortcut: <kbd>Alt</kbd>+<kbd>P</kbd></span>
+      <a class="footer-link" id="lnk-report" href="#" title="Report an issue">Help</a>
+    </footer>
+
+    <!-- Disabled overlay -->
+    <div class="overlay hidden" id="overlay">
+      <span class="overlay-msg">Extension disabled on this page</span>
+    </div>
+
+  </div><!-- /shell -->
+
+  <script src="popup.js"></script>
+</body>
+</html>
