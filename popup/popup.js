@@ -103,7 +103,7 @@ function bindEvents() {
   // ── Help link ──
   lnkReport.addEventListener('click', (e) => {
     e.preventDefault();
-    chrome.tabs.create({ url: 'https://github.com/anthropics/claude-code/issues' });
+    chrome.tabs.create({ url: 'https://www.adilaben.com/' });
   });
 }
 
