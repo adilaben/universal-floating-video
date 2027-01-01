@@ -1,167 +1,66 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Universal Floating Video — watch any video in a floating window</title>
-<meta name="description" content="A free browser extension for Chrome, Edge, Brave and Opera that plays any HTML5 video in picture-in-picture while you browse. Auto-PiP, Alt+P shortcut, per-site rules. No data collected.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating Video · keep the video, lose the tab</title>
+<meta name="description" content="A free, open-source browser extension that pops any video into a small window that stays on top while you work in other tabs. Chrome, Edge, Brave and Opera. No data collected.">
 <link rel="canonical" href="https://floatvideo.adilaben.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Universal Floating Video">
-<meta property="og:description" content="Watch any HTML5 video in a floating picture-in-picture player while you browse.">
-<meta property="og:url" content="https://floatvideo.adilaben.com/">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0e0e1c">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-:root{--bg:#0e0e1c;--bg2:#16162a;--bg3:#1e1e38;--bg4:#26264a;--text:#e2e8f0;--muted:#8892a4;--acc:#6366f1;--acc2:#818cf8;--vio:#7c3aed;--line:rgba(255,255,255,.08);
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--acc2)}img,svg{display:block}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:650}
-.brand img{width:34px;height:34px}
-.top nav{display:flex;gap:22px;font-size:14px}.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--text)}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:56px 0 80px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:13px;color:var(--muted)}
-.pill i{width:7px;height:7px;border-radius:50%;background:#22c55e}
-h1{font-size:clamp(38px,5.2vw,62px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 0;font-weight:750}
-h1 span{background:linear-gradient(90deg,var(--acc2),#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:18px;color:var(--muted);margin:20px 0 0;max-width:520px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
-.btn.primary{background:linear-gradient(135deg,var(--acc),var(--vio));color:#fff;box-shadow:0 14px 30px -14px rgba(99,102,241,.8)}
-.btn.ghost{border:1px solid var(--line);color:var(--text);background:var(--bg2)}
-.btn svg{width:18px;height:18px}
-.browsers{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:13px;color:var(--muted)}
-.browsers span{padding:5px 11px;border-radius:7px;background:var(--bg2);border:1px solid var(--line)}
-/* demo */
-.demo{position:relative;aspect-ratio:4/3;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.chrome{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg3)}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#3a3a5c}.chrome b{margin-left:14px;flex:1;height:18px;border-radius:5px;background:var(--bg2)}
-.page{position:absolute;inset:34px 0 0;padding:22px}
-.page .ln{height:9px;border-radius:5px;background:var(--bg4);margin-bottom:10px}
-.vid{position:absolute;left:22px;top:22px;width:62%;aspect-ratio:16/9;transform-origin:0 0;border-radius:10px;background:linear-gradient(135deg,#312e81,#6d28d9);display:flex;align-items:center;justify-content:center;animation:pop 7s cubic-bezier(.6,0,.2,1) infinite}
-.vid svg{width:34px;height:34px;opacity:.9}
-.vid::after{content:"";position:absolute;left:0;bottom:0;height:3px;border-radius:0 0 10px 10px;background:#c4b5fd;animation:prog 7s linear infinite}
-.floatbtn{position:absolute;left:calc(22px + 62% - 112px);top:32px;padding:5px 10px;border-radius:7px;background:rgba(14,14,28,.85);font-size:11px;font-weight:600;color:#fff;animation:btn 7s infinite}
-.cursor{position:absolute;width:16px;height:18px;animation:cur 7s cubic-bezier(.6,0,.2,1) infinite}
-.rows{position:absolute;left:22px;right:22px;top:calc(22px + 62% * .5625 + 44px)}
-@keyframes pop{0%,32%{transform:none}46%,88%{transform:translate(calc(93.5% - 40px),calc(147.3% - 74px)) scale(.677);box-shadow:0 20px 40px -12px rgba(0,0,0,.7)}100%{transform:none}}
-@keyframes prog{from{width:0}to{width:100%}}
-@keyframes btn{0%,12%{opacity:0}18%,30%{opacity:1}34%,100%{opacity:0}}
-@keyframes cur{0%{left:80%;top:80%}20%,30%{left:calc(22px + 62% - 70px);top:42px}60%{left:30%;top:60%}100%{left:80%;top:80%}}
-section{padding:80px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:0;line-height:1.1}
-.sub{color:var(--muted);margin:12px 0 0;max-width:600px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
-.card{padding:22px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
-.card h3{margin:14px 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14.5px}
-.ic{width:40px;height:40px;border-radius:10px;background:rgba(99,102,241,.14);display:flex;align-items:center;justify-content:center;color:var(--acc2)}
-.ic svg{width:20px;height:20px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;padding:0;list-style:none}
-.steps li{counter-increment:s;padding:22px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);font-size:14.5px;color:var(--muted)}
-.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:12px}
-.steps b{color:var(--text)}
-code,kbd{font-family:var(--mono);font-size:.92em;padding:2px 7px;border-radius:6px;background:var(--bg4);color:var(--text)}
-kbd{border-bottom:2px solid #3a3a6a}
-.addr{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--muted)}
-.shortcut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px}
-.keys{display:flex;align-items:center;gap:12px;font-size:28px}.keys kbd{font-size:26px;padding:14px 22px;border-radius:12px}
-table{width:100%;border-collapse:collapse;margin-top:30px;font-size:14.5px}
-th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
-.note{margin-top:22px;padding:16px 18px;border-radius:12px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:#bbf7d0;font-size:15px}
-footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer a{color:var(--text);text-decoration:none}
-@media (max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-top:30px}.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.top nav{display:none}}
-@media (max-width:560px){.grid,.steps{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top">
-  <a class="brand" href="./"><img src="favicon.svg" alt="" width="34" height="34">Universal Floating Video</a>
-  <nav><a href="#features">Features</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="https://github.com/adilaben/universal-floating-video">GitHub</a></nav>
-</header>
-
-<main>
-<div class="hero">
-  <div>
-    <span class="pill"><i></i>Free · open source · Manifest V3</span>
-    <h1>Watch any video <span>while you browse.</span></h1>
-    <p class="lede">Universal Floating Video pops any HTML5 video into a floating picture-in-picture window, so you can keep watching while you work in other tabs.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/adilaben/universal-floating-video/archive/refs/heads/main.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download (.zip)</a>
-      <a class="btn ghost" href="https://github.com/adilaben/universal-floating-video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>View source</a>
-    </div>
-    <div class="browsers"><span>Chrome</span><span>Edge</span><span>Brave</span><span>Opera</span></div>
-  </div>
-  <div class="demo" role="img" aria-label="Animation: a video on a web page pops out into a small floating player in the corner">
-    <div class="chrome"><i></i><i></i><i></i><b></b></div>
-    <div class="page">
-      <div class="rows"><div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:86%"></div><div class="ln" style="width:60%"></div></div>
-      <div class="vid"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>
-      <div class="floatbtn">⧉ Float video</div>
-      <svg class="cursor" viewBox="0 0 18 20" aria-hidden="true"><path d="M1 1 L16 9 L9 11 L6 18 Z" fill="#fff" stroke="#0e0e1c" stroke-width="1.5" stroke-linejoin="round"/></svg>
-    </div>
-  </div>
-</div>
-
-<section id="features">
-  <h2>Everything a mini-player should do</h2>
-  <p class="sub">Works on YouTube, Twitch, news sites and any page with an HTML5 video.</p>
-  <div class="grid">
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg></div><h3>Native picture-in-picture</h3><p>Uses your browser's built-in PiP window for smooth, efficient playback.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg></div><h3>Custom floating player</h3><p>A draggable, resizable mini-player with full controls, as an alternative to native PiP.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></div><h3>Auto-PiP</h3><p>Switch tabs and the video floats automatically; come back and it docks again.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div><h3>Alt+P shortcut</h3><p>Toggle picture-in-picture for the largest video on the page without touching the mouse.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Finds every video</h3><p>Detects videos added after the page loads, and keeps working as YouTube changes pages.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Site rules</h3><p>Whitelist or blacklist sites, choose a dark player theme, and it remembers where you left it.</p></div>
-  </div>
-</section>
-
-<section id="install">
-  <h2>Install in a minute</h2>
-  <p class="sub">The extension isn't in a web store yet, so you load it directly. It's the same code you can read on GitHub.</p>
-  <ol class="steps">
-    <li><b>Download</b> the .zip above and unzip it.</li>
-    <li><b>Open your browser's extensions page</b> (addresses below).</li>
-    <li>Turn on <b>Developer mode</b> (usually a toggle in the top-right corner).</li>
-    <li>Click <b>Load unpacked</b> and select the unzipped <code>universal-floating-video-main</code> folder.</li>
-  </ol>
-  <div class="addr"><span>Chrome: <code>chrome://extensions</code></span><span>Edge: <code>edge://extensions</code></span><span>Brave: <code>brave://extensions</code></span><span>Opera: <code>opera://extensions</code></span></div>
-</section>
-
-<section>
-  <div class="shortcut">
-    <div><h2>One shortcut.</h2><p class="sub">Hover any video and click <b>Float video</b>, or just press:</p></div>
-    <div class="keys" aria-label="Alt plus P"><kbd>Alt</kbd>+<kbd>P</kbd></div>
-  </div>
-</section>
-
-<section id="privacy">
-  <h2>Private by design</h2>
-  <p class="sub">The extension asks only for what it needs to find videos and remember your settings.</p>
-  <table>
-    <thead><tr><th>Permission</th><th>Why it's needed</th></tr></thead>
-    <tbody>
-      <tr><td><code>storage</code></td><td>Save your settings: toggles, whitelist and blacklist.</td></tr>
-      <tr><td><code>activeTab</code></td><td>Send the picture-in-picture command to the current tab from the popup.</td></tr>
-      <tr><td><code>tabs</code></td><td>Notice when you switch tabs, for Auto-PiP.</td></tr>
-      <tr><td><code>&lt;all_urls&gt;</code></td><td>Run on every site so videos on any page are detected.</td></tr>
-    </tbody>
-  </table>
-  <p class="note">No data is sent anywhere. Everything runs locally in your browser.</p>
-</section>
-</main>
-
-<footer>
-  <span>Made by <a href="https://www.adilaben.com">Aâdila Bendahou</a></span>
-  <span><a href="https://github.com/adilaben/universal-floating-video">Source on GitHub</a></span>
-</footer>
-</div>
-</body>
-</html>
+<meta property="og:type" content="website"><meta property="og:title" content="Floating Video · keep the video, lose the tab"><meta property="og:description" content="A free, open-source browser extension that pops any video into a small window that stays on top while you work in other tabs. Chrome, Edge, Brave and Opera. No data collected.">
+<meta property="og:url" content="https://floatvideo.adilaben.com/"><meta name="twitter:card" content="summary"><meta name="theme-color" content="#3048FF">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css"></head>
+<body><div class="fv"><a class="skip" href="#demo">Skip to the demo</a>
+<div class="band" data-snap><div class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><span class="mk"><i></i></span>Floating Video</a><div class="links"><a href="/#how">How it works</a><a href="/privacy">Privacy</a><a href="https://github.com/adilaben/universal-floating-video" target="_blank" rel="noopener">GitHub</a><a class="btn ink" href="/#install">Add to Chrome</a></div></nav><div class="mnav"><a href="/" class="cur">Home</a><a href="/#how">How it works</a><a href="/privacy">Privacy</a><a href="/#install">Install</a></div>
+<section class="hstage" aria-label="Intro"><div class="htop"><h1 class="big2">Keep the video. <span>Lose the tab.</span></h1>
+<div class="hrow"><p class="lede">Any video, in a small window that stays on top. Free and open source.</p>
+<div class="ctas"><a class="btn blue" href="#install">Add to Chrome, it’s free</a><a class="btn line" href="#install">Also on Edge</a></div></div></div>
+<div class="hwin" id="hero"><div class="htabs" role="tablist"><span class="dots"><i></i><i></i><i></i></span>
+<button class="htab on" data-tab="video" role="tab"><i class="fav v"></i>Casablanca after dark</button><button class="htab pulse" data-tab="work" role="tab"><i class="fav d"></i>My work</button>
+<span class="note2">← switch to “My work”</span></div>
+<div class="hbody"><div class="hvid"><div class="scene night" aria-hidden="true"><i class="star"></i><i class="glow"></i><i class="city"></i><i class="win"></i><i class="win2"></i><i class="trail"></i><i class="trail t2"></i><i class="bk k1"></i><i class="bk k2"></i><i class="bk k3"></i><i class="bk k4"></i><i class="vig"></i></div><div class="bar"><button data-act="play" aria-label="Play or pause">❚❚</button><span class="mono" data-time>12:34 / 23:00</span><div class="prog"><i data-prog></i></div><button class="sp" data-act="speed" aria-label="Change speed">1×</button></div></div><div class="hdoc" hidden><h4>Q1 plan</h4><div class="dl" style="width:92%"></div><div class="dl" style="width:100%"></div><div class="dl" style="width:74%"></div><div class="dl" style="width:38%;margin-bottom:24px"></div><div class="dl" style="width:96%"></div><div class="dl" style="width:84%"></div><div class="dl" style="width:60%;display:inline-block;margin-right:4px"></div><span class="caret"></span></div><div class="mini c-br" hidden><div class="vid"><div class="scene night" aria-hidden="true"><i class="star"></i><i class="glow"></i><i class="city"></i><i class="win"></i><i class="win2"></i><i class="trail"></i><i class="trail t2"></i><i class="bk k1"></i><i class="bk k2"></i><i class="bk k3"></i><i class="bk k4"></i><i class="vig"></i></div><span class="tag">FLOATING</span><div class="bar"><button data-act="play" aria-label="Play or pause">❚❚</button><span class="mono" data-time>12:34</span><div class="prog"><i data-prog></i></div><button class="sp" data-act="speed" aria-label="Change speed">1×</button></div></div><span class="rz h-tl" aria-hidden="true"></span></div></div></div>
+<a class="nextcue" href="#demo" aria-label="Next section">↓</a></section></div></div>
+<section class="demo2" id="demo" data-snap aria-label="Demo"><div class="wrap d2grid"><div class="d2l"><p class="eyebrow">Try the real thing</p><h2>Four things to try.</h2>
+<div class="try"><h4>Try it here <em data-done>0/4</em></h4>
+<div class="st" data-k="float"><b>1</b><span>Press Alt + P</span></div><div class="st" data-k="drag"><b>2</b><span>Drag it to a corner</span></div>
+<div class="st" data-k="tab"><b>3</b><span>Switch to another tab</span></div><div class="st" data-k="rule"><b>4</b><span>Block it on Mail, open Inbox</span></div></div></div>
+<div class="d2w"><div class="hero1 d2b"><div class="browser" id="demo-browser">
+ <div class="chrome"><span class="dots"><i></i><i></i><i></i></span>
+  <button class="tab on" data-tab="video"><i class="fav v"></i><span class="tl">Casablanca after dark</span></button><button class="tab" data-tab="docs"><i class="fav d"></i><span class="tl">Q1 plan</span></button><button class="tab" data-tab="mail"><i class="fav m"></i><span class="tl">Inbox (3)</span></button></div>
+ <div class="addr"><span class="mono">←&nbsp;→</span><span class="pill mono" data-url>youtube.com/watch?v=casa-night-4k</span><button class="ext" data-act="pop" aria-label="Open the Floating Video popup"><span class="mk"><i></i></span></button></div>
+ <div class="stage">
+  <div data-page="video"><div class="vpage"><div class="vmain"><div class="player"><div class="scene night" aria-hidden="true"><i class="star"></i><i class="glow"></i><i class="city"></i><i class="win"></i><i class="win2"></i><i class="trail"></i><i class="trail t2"></i><i class="bk k1"></i><i class="bk k2"></i><i class="bk k3"></i><i class="bk k4"></i><i class="vig"></i></div><div class="bar"><button data-act="play" aria-label="Play or pause">❚❚</button><span class="mono" data-time>12:34 / 23:00</span><div class="prog"><i data-prog></i></div><button class="sp" data-act="speed" aria-label="Change speed">1×</button><button data-act="float" aria-label="Float this video"><svg width="16" height="13" viewBox="0 0 16 13" fill="none"><rect x="1" y="1" width="14" height="11" rx="2" stroke="#fff" stroke-width="1.5"/><rect x="7.5" y="6" width="6" height="4.5" rx="1" fill="#fff"/></svg></button></div></div>
+   <div class="gone" hidden><div><b>Playing in a floating window</b><button data-act="float">Bring it back here</button></div></div>
+   <h3>Casablanca after dark · 4K timelapse</h3><div class="meta">Night Walks · 41K views · 2 weeks ago</div></div>
+   <div class="vside"><div class="meta" style="margin-bottom:12px">Up next</div><div class="row"><div class="thumb" style="background:linear-gradient(135deg,#9CC5B8,#4F7F86)"></div><div><div class="ln1"></div><div class="ln2"></div></div></div><div class="row"><div class="thumb" style="background:linear-gradient(135deg,#F2D0A4,#C9735A)"></div><div><div class="ln1"></div><div class="ln2"></div></div></div><div class="row"><div class="thumb" style="background:linear-gradient(135deg,#B9B4E8,#5D5AA6)"></div><div><div class="ln1"></div><div class="ln2"></div></div></div><div class="row"><div class="thumb" style="background:linear-gradient(135deg,#E8E2B4,#A69A4F)"></div><div><div class="ln1"></div><div class="ln2"></div></div></div></div></div></div>
+  <div data-page="docs" hidden><div class="doc"><h4>Q1 plan</h4><div class="meta">Last edit just now</div><div class="dl" style="width:92%"></div><div class="dl" style="width:100%"></div><div class="dl" style="width:74%"></div><div class="dl" style="width:38%;margin-bottom:24px"></div><div class="dl" style="width:96%"></div><div class="dl" style="width:84%"></div><div class="dl" style="width:60%;display:inline-block;margin-right:4px"></div><span class="caret"></span></div></div>
+  <div data-page="mail" hidden><div class="inbox"><div class="mrow u"><b>Salma</b><span class="s"><b>Design review</b> — Moved it to Thursday, does 3pm work?</span><span class="d">10:42</span></div><div class="mrow u"><b>GitHub</b><span class="s"><b>[layout-lab] New issue</b> — Grid lesson 4 typo</span><span class="d">09:15</span></div><div class="mrow u"><b>Youssef</b><span class="s"><b>Standup notes</b> — Here’s what we agreed on yesterday</span><span class="d">08:30</span></div><div class="mrow"><b>Calendar</b><span class="s">Reminder: sprint planning at 11:00</span><span class="d">Mon</span></div><div class="mrow"><b>Figma</b><span class="s">3 new comments on Onboarding v2</span><span class="d">Mon</span></div><div class="mrow"><b>Hosting</b><span class="s">Your deployment finished</span><span class="d">Sun</span></div></div></div>
+  <div class="mini c-br" hidden><div class="vid"><div class="scene night" aria-hidden="true"><i class="star"></i><i class="glow"></i><i class="city"></i><i class="win"></i><i class="win2"></i><i class="trail"></i><i class="trail t2"></i><i class="bk k1"></i><i class="bk k2"></i><i class="bk k3"></i><i class="bk k4"></i><i class="vig"></i></div><span class="tag">FLOATING</span><button class="x" data-act="dock" aria-label="Dock the video">✕</button><div class="bar"><button data-act="play" aria-label="Play or pause">❚❚</button><span class="mono" data-time>12:34</span><div class="prog"><i data-prog></i></div><button class="sp" data-act="speed" aria-label="Change speed">1×</button></div></div><span class="rz h-tl" aria-hidden="true"></span></div>
+  <div class="toast" hidden>Hidden on mail.google.com · your rule</div>
+ </div>
+ <aside class="popup" aria-label="Extension popup">
+  <div class="ph"><div class="logo"><span class="mk"><i></i></span>Floating Video</div><span class="mono" style="font-size:11px;color:var(--mut)">v1.0</span></div>
+  <button class="big" data-act="float"><svg width="16" height="13" viewBox="0 0 16 13" fill="none"><rect x="1" y="1" width="14" height="11" rx="2" stroke="#fff" stroke-width="1.5"/><rect x="7.5" y="6" width="6" height="4.5" rx="1" fill="#fff"/></svg><span data-big>Float this video</span></button>
+  <div class="lbl">Speed</div><div class="seg"><button data-speed="1" class="on">1×</button><button data-speed="1.25">1.25×</button><button data-speed="1.5">1.5×</button><button data-speed="2">2×</button></div>
+  <div class="lbl">Settings</div>
+  <button class="tg" data-t="auto" role="switch" aria-checked="true"><span>Auto-float on tab switch</span><i class="sw on"></i></button>
+  <button class="tg" data-t="never" role="switch" aria-checked="false"><span>Never on Mail</span><i class="sw"></i></button>
+  <div class="keys"><span>Shortcut</span><span><kbd>Alt</kbd> + <kbd>P</kbd></span></div>
+ </aside>
+</div></div></div></div><a class="nextcue dark" href="#how" aria-label="Next section">↓</a></section>
+<section class="sec" id="how" data-snap><div class="wrap"><p class="eyebrow">What’s inside</p><h2>Small window,<br>a few good ideas.</h2>
+<div class="feats">
+ <div class="f"><span class="n">01</span><h3>Native picture-in-picture</h3><p>Your browser’s own floating window.</p></div>
+ <div class="f"><span class="n">02</span><h3>A player you can shape</h3><p>Drag it, resize it, change the speed.</p></div>
+ <div class="f"><span class="n">03</span><h3>Follows you</h3><p>Switch tabs and the video comes along.</p></div>
+ <div class="f"><span class="n">04</span><h3>Remembers</h3><p>Size, corner, speed and site rules.</p></div></div>
+<div class="works"><span>Works on</span><span class="c">YouTube</span><span class="c">Twitch</span><span class="c">Vimeo</span><span class="c">News sites</span><span class="c">Course platforms</span></div></div></section>
+<section class="sec priv" data-snap><div class="wrap pg"><div><p class="eyebrow">Privacy</p><h2>Nothing you watch<br><span>leaves your browser.</span></h2></div>
+<div><p class="plead">No account. No analytics. No servers.</p><a class="btn line" style="box-shadow:inset 0 0 0 1.5px #F3F3EF;color:#F3F3EF;margin-bottom:26px" href="/privacy">Read the privacy policy →</a>
+ <div class="perm"><b>storage</b><span>your settings and site rules</span></div><div class="perm"><b>activeTab</b><span>the popup’s Float button</span></div>
+ <div class="perm"><b>tabs</b><span>auto-float when you switch tabs</span></div><div class="perm"><b>all sites</b><span>finding videos on any page</span></div></div></div></section>
+<section class="sec" id="install" data-snap style="border-top:0"><div class="wrap"><p class="eyebrow">Install</p><h2>Two ways in.</h2>
+<div class="inst">
+ <div class="card"><span class="soon">COMING SOON</span><h3>Chrome Web Store &amp; Edge Add-ons</h3><p>One click, automatic updates.</p><p style="font-size:14px;color:var(--mut)">The store listings are on their way. Until then, install it from GitHub in a minute.</p></div>
+ <div class="card"><span class="soon" style="background:#EDEDE7;color:var(--ink)">TODAY</span><h3>From GitHub</h3>
+  <ol><li><span><a href="https://github.com/adilaben/universal-floating-video/archive/refs/heads/main.zip">Download the .zip</a> and unzip it</span></li><li><span>Open <code>chrome://extensions</code> and turn on Developer mode</span></li><li><span>Click <b>Load unpacked</b> and pick the folder</span></li></ol>
+  <div class="ctas" style="margin-top:auto"><a class="btn blue" style="background:#3048FF;color:#fff" href="https://github.com/adilaben/universal-floating-video/archive/refs/heads/main.zip">Download .zip</a><a class="btn line" href="https://github.com/adilaben/universal-floating-video" target="_blank" rel="noopener">View on GitHub</a></div></div>
+</div></div></section>
+<div class="wrap"><footer class="foot"><span>Made by <a class="me" href="https://www.adilaben.com" target="_blank" rel="noopener">Aâdila Bendahou</a></span><span class="fl"><a class="me" href="https://www.adilaben.com" target="_blank" rel="noopener">adilaben.com</a><a href="https://github.com/adilaben/universal-floating-video" target="_blank" rel="noopener">Source on GitHub</a><a href="/privacy">Privacy policy</a></span></footer></div></div><script src="/app.js" defer></script></body></html>
