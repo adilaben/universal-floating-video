@@ -5,6 +5,8 @@ floating Picture-in-Picture player while you continue browsing.
 
 Works on **Microsoft Edge**, **Google Chrome**, **Brave**, and **Opera**.
 
+**Website & download:** https://floatvideo.adilaben.com
+
 ---
 
 ## Features
