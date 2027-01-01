@@ -22,6 +22,7 @@
     autoPip: false,
     useCustomPlayer: false,
     darkMode: false,
+    speed: 1,
     whitelist: [],
     blacklist: []
   };
@@ -273,6 +274,7 @@
         // Some browsers require the video to be playing to enter PiP.
         if (video.paused) await video.play().catch(() => {});
         await video.requestPictureInPicture();
+        applySavedSpeed(video);
         return;
       } catch (err) {
         console.info('[UFV] Native PiP unavailable, falling back to custom player.', err.message);
@@ -280,6 +282,7 @@
     }
 
     // ── Custom floating player ──
+    applySavedSpeed(video);
     createFloatingPlayer(video);
   }
 
@@ -292,6 +295,31 @@
       if (area > bestArea) { bestArea = area; best = v; }
     });
     return best;
+  }
+
+  // ─── Playback speed ───────────────────────────────────────────────────────
+
+  const SPEEDS = [1, 1.25, 1.5, 2];
+  const fmtSpeed = (r) => `${Number(r.toFixed(2))}×`;
+
+  /** The video the speed controls act on: the floating one first, else the largest. */
+  function speedTarget() {
+    return document.pictureInPictureElement || floatingSourceVid || findLargestVideo();
+  }
+
+  function applySpeed(video, rate) {
+    if (!video || !isFinite(rate) || rate <= 0) return;
+    try { video.playbackRate = rate; } catch (_) { /* some players lock the rate */ }
+  }
+
+  /** When a video starts floating, use the saved speed (1× leaves the site's own speed alone). */
+  function applySavedSpeed(video) {
+    if (settings.speed && settings.speed !== 1) applySpeed(video, settings.speed);
+  }
+
+  function saveSpeed(rate) {
+    settings.speed = rate;
+    try { chrome.storage.sync.set({ speed: rate }); } catch (_) {}
   }
 
   // ─── Custom Floating Player ────────────────────────────────────────────────
@@ -354,6 +382,7 @@
             <span class="ufv-fp-time" id="ufv-fp-time">0:00 / 0:00</span>
           </div>
           <div class="ufv-fp-right">
+            <button class="ufv-fp-cbtn ufv-fp-speed" id="ufv-fp-speed" title="Playback speed" aria-label="Playback speed">1×</button>
             <button class="ufv-fp-cbtn" id="ufv-fp-fs" title="Fullscreen" aria-label="Fullscreen">${ICON.fullscreen}</button>
           </div>
         </div>
@@ -391,6 +420,7 @@
     const fillEl   = player.querySelector('#ufv-fp-fill');
     const timeEl   = player.querySelector('#ufv-fp-time');
     const fsBtn    = player.querySelector('#ufv-fp-fs');
+    const speedBtn = player.querySelector('#ufv-fp-speed');
     const resizeEl = player.querySelector('#ufv-fp-resize');
 
     // ── Close ──
@@ -449,6 +479,21 @@
       fillEl.style.width = (pct / 10) + '%';
       timeEl.textContent = `${fmtTime(src.currentTime)} / ${fmtTime(src.duration)}`;
     });
+
+    // ── Speed: click to cycle 1× → 1.25× → 1.5× → 2× ──
+    const refreshSpeed = () => {
+      speedBtn.textContent = fmtSpeed(src.playbackRate || 1);
+      speedBtn.classList.toggle('ufv-fp-speed-on', (src.playbackRate || 1) !== 1);
+    };
+    speedBtn.addEventListener('click', () => {
+      const cur = src.playbackRate || 1;
+      const next = SPEEDS.find((s) => s > cur + 0.001) ?? SPEEDS[0];
+      applySpeed(src, next);
+      saveSpeed(next);
+      refreshSpeed();
+    });
+    src.addEventListener('ratechange', refreshSpeed);
+    refreshSpeed();
 
     // ── Fullscreen ──
     fsBtn.addEventListener('click', () => {
@@ -637,7 +682,7 @@
         case 'auto-pip-enter': {
           const v = findLargestVideo();
           if (v && !v.paused && document.pictureInPictureEnabled) {
-            v.requestPictureInPicture().catch(() => {});
+            v.requestPictureInPicture().then(() => applySavedSpeed(v)).catch(() => {});
           }
           reply({ ok: true });
           break;
@@ -649,6 +694,20 @@
           }
           reply({ ok: true });
           break;
+
+        case 'set-speed': {
+          settings.speed = msg.rate;
+          const v = speedTarget();
+          applySpeed(v, msg.rate);
+          reply({ ok: true, found: !!v });
+          break;
+        }
+
+        case 'get-speed': {
+          const v = speedTarget();
+          reply({ ok: true, rate: v ? v.playbackRate : null });
+          break;
+        }
 
         case 'settings-updated':
           settings = { ...settings, ...msg.settings };
@@ -688,7 +747,7 @@
       if (document.hidden) {
         const v = findLargestVideo();
         if (v && !v.paused && document.pictureInPictureEnabled) {
-          v.requestPictureInPicture().catch(() => {});
+          v.requestPictureInPicture().then(() => applySavedSpeed(v)).catch(() => {});
         }
       } else {
         if (document.pictureInPictureElement) {

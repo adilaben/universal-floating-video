@@ -353,3 +353,27 @@ kbd {
   font-size: 13px;
   color: var(--c-muted);
 }
+
+/* ─── Speed ──────────────────────────────────────────────────────────────── */
+.speed-bar {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--c-bg3);
+}
+.speed {
+  flex: 1;
+  padding: 6px 4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--c-muted);
+  font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+  transition: background 0.13s, color 0.13s;
+}
+.speed:hover { color: var(--c-text); }
+.speed[aria-pressed="true"] { background: var(--c-bg2); color: var(--c-text); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.speed:focus-visible { outline: 2px solid var(--c-accent, #6366F1); outline-offset: 1px; }
+.speed-hint { margin: 8px 0 0; }

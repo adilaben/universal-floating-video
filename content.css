@@ -451,3 +451,13 @@
 .ufv-fp:hover .ufv-fp-resize::after {
   background: rgba(99, 102, 241, 0.6);
 }
+
+/* Speed button in the floating player */
+.ufv-fp-cbtn.ufv-fp-speed {
+  width: auto;
+  min-width: 34px;
+  padding: 0 6px;
+  font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0;
+}
+.ufv-fp-cbtn.ufv-fp-speed-on { color: #FFD23F; }

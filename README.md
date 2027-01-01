@@ -28,13 +28,14 @@ You're watching a talk, a tutorial or a match, and you need another tab. Press *
 |:--|:--|
 | **Native picture-in-picture** | Uses the browser's own floating window, so it works with most players, including DRM-protected ones. |
 | **One click or Alt + P** | A small button appears when you hover a video. `Alt + P` floats the largest video on the page. |
+| **Speed** | 1×, 1.25×, 1.5× or 2× from the popup. It changes the video on the page right away, and every video you float starts at that speed. The floating player has its own speed button. |
 | **Auto-float** | Optional: the video floats by itself when you switch away from its tab, and comes back when you return. |
 | **A player you can shape** | If a site blocks native PiP, a built-in floating player takes over: drag it, resize it, use its controls. It remembers its size and corner. Dark or light. |
 | **Site rules** | Allow it only on some sites, or turn it off on others. |
 | **Works on any site** | YouTube, Twitch, Vimeo, news sites, course platforms. Single-page apps like YouTube are re-scanned after every navigation. |
 | **Private** | No account, no analytics, no servers. Settings are stored in your browser. |
 
-<p align="center"><img src="docs/popup.png" alt="The extension popup: auto picture-in-picture, custom floating player, dark player, site rules and the Float current video button" width="280"><br><sub>The popup, as it appears in the browser toolbar</sub></p>
+<p align="center"><img src="docs/popup.png" alt="The extension popup: auto picture-in-picture, custom floating player, dark player, site rules and the Float current video button" width="280"><br><sub>The popup, with the new speed control</sub></p>
 
 ## Install
 
@@ -67,7 +68,7 @@ universal-floating-video/
 ├── background.js     Service worker: routes the shortcut, handles auto-float on tab switch
 ├── content.js        Finds videos, adds the hover button, native PiP and the fallback player
 ├── content.css       Hover button and floating player styles (all prefixed ufv-)
-├── popup/            The toolbar popup: toggles, site rules, Float button
+├── popup/            The toolbar popup: toggles, speed, site rules, Float button
 ├── icons/            Extension icons
 └── site/             The website at floatvideo.adilaben.com (deployed on Cloudflare)
 ```

@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS = {
   autoPip: false,
   useCustomPlayer: false,
   darkMode: false,
+  speed: 1,
   whitelist: [],
   blacklist: []
 };

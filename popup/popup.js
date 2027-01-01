@@ -6,6 +6,7 @@ const DEFAULTS = {
   autoPip: false,
   useCustomPlayer: false,
   darkMode: false,
+  speed: 1,
   whitelist: [],
   blacklist: []
 };
@@ -30,6 +31,8 @@ const blAdd   = $('bl-add');
 const blList  = $('bl-list');
 
 const btnFloat  = $('btn-float');
+const speedBtns = document.querySelectorAll('.speed');
+const speedHint = $('speed-hint');
 const lnkReport = $('lnk-report');
 
 // ─── Init ────────────────────────────────────────────────────────────────────
@@ -47,6 +50,7 @@ function renderAll() {
   ctlCustomPlayer.checked = state.useCustomPlayer;
   ctlDarkMode.checked     = state.darkMode;
 
+  renderSpeed(state.speed);
   setOverlay(!state.enabled);
   renderChips(wlList, state.whitelist, 'whitelist');
   renderChips(blList, state.blacklist, 'blacklist');
@@ -75,6 +79,25 @@ function bindEvents() {
   ctlDarkMode.addEventListener('change', () => {
     state.darkMode = ctlDarkMode.checked;
     persist();
+  });
+
+  // ── Speed ──
+  speedBtns.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const rate = parseFloat(btn.dataset.speed);
+      state.speed = rate;
+      renderSpeed(rate);
+      await chrome.storage.sync.set({ speed: rate });
+      try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (tab?.id) {
+          const res = await chrome.tabs.sendMessage(tab.id, { action: 'set-speed', rate }).catch(() => null);
+          speedHint.textContent = res?.found
+            ? `Playing at ${btn.textContent} here, and on every video you float`
+            : `Saved. Every video you float will play at ${btn.textContent}`;
+        }
+      } catch (_) {}
+    });
   });
 
   // ── Tabs ──
@@ -173,6 +196,12 @@ function renderChips(container, items, listKey) {
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
+
+function renderSpeed(rate) {
+  speedBtns.forEach((b) => {
+    b.setAttribute('aria-pressed', String(Math.abs(parseFloat(b.dataset.speed) - rate) < 0.001));
+  });
+}
 
 function setOverlay(show) {
   overlay.classList.toggle('hidden', !show);
